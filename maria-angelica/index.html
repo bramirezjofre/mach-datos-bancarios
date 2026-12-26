@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pan amasado de María Angélica | Datos para transferir</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    :root { --accent: #c86b32; --accent-soft: rgba(200,107,50,.28); --background: #2b1c16; --surface: #40271d; }
+    body { background: radial-gradient(circle at top, #70452d, var(--background) 60%); }
+    .brand strong { color: #f3c58b; }
+    .intro { margin: 0 0 18px; color: #f3d5b2; font-size: 1.08rem; line-height: 1.5; }
+    .row { grid-template-columns: 145px 1fr auto; align-items: center; }
+    .copy-field { width: auto; padding: 8px 12px; background: #f3c58b; color: #2b1c16; font-size: .9rem; }
+    .qr { display: block; width: min(180px, 70%); margin: 0 auto 20px; padding: 10px; background: #fff; border-radius: 8px; }
+    @media (max-width: 480px) { .row { grid-template-columns: 1fr auto; } .row dt { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand"><strong>Pan de casa</strong><span>MARÍA ANGÉLICA</span></header>
+    <section class="card" aria-labelledby="account-name">
+      <div class="card-header"><p class="eyebrow">Datos para encargar pan amasado y empanadas</p><div class="bank" id="account-name">María Angélica Duchens Díaz</div></div>
+      <p class="intro">Gracias por apoyar este trabajo hecho con dedicación y recetas tradicionales de Chile.</p>
+      <dl class="details">
+        <div class="row"><dt>Titular</dt><dd id="holder">María Angélica Duchens Díaz</dd><button class="copy-field" type="button" data-copy="holder">Copiar</button></div>
+        <div class="row"><dt>RUT</dt><dd id="rut">9.472.690-5</dd><button class="copy-field" type="button" data-copy="rut">Copiar</button></div>
+        <div class="row"><dt>Banco</dt><dd id="bank">BancoEstado</dd><button class="copy-field" type="button" data-copy="bank">Copiar</button></div>
+        <div class="row"><dt>Tipo de cuenta</dt><dd id="type">CuentaRUT (Cuenta Vista)</dd><button class="copy-field" type="button" data-copy="type">Copiar</button></div>
+        <div class="row"><dt>N° de cuenta</dt><dd id="number">9472690</dd><button class="copy-field" type="button" data-copy="number">Copiar</button></div>
+      </dl>
+      <div class="actions"><button type="button" id="copy">Copiar todos los datos</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
+      <img class="qr" src="qr.svg" alt="Código QR para abrir esta página">
+    </section>
+    <footer><a href="../">Volver a todas las cuentas</a></footer>
+  </main>
+  <script>
+    const values = { holder: 'María Angélica Duchens Díaz', rut: '9.472.690-5', bank: 'BancoEstado', type: 'CuentaRUT (Cuenta Vista)', number: '9472690' };
+    const status = document.querySelector('#status');
+    async function copy(value) { try { await navigator.clipboard.writeText(value); status.textContent = 'Dato copiado'; } catch { status.textContent = 'No se pudo copiar automáticamente'; } }
+    document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => copy(values[button.dataset.copy])));
+    document.querySelector('#copy').addEventListener('click', () => copy(Object.values(values).join('\n')));
+  </script>
+</body>
+</html>
