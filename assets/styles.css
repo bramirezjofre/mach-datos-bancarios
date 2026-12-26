@@ -13,13 +13,13 @@
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 24px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   background: radial-gradient(circle at top, #30373d, var(--background) 55%);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-main { width: min(100%, 560px); margin: 0 auto; }
+main { width: min(100%, 560px); margin: 0 auto; min-width: 0; }
 
 .brand { margin: 20px 0 26px; text-align: center; }
 .brand strong { display: block; font-size: clamp(3.5rem, 15vw, 6rem); line-height: .8; letter-spacing: -0.08em; font-style: italic; }
@@ -41,7 +41,7 @@ main { width: min(100%, 560px); margin: 0 auto; }
 .row { display: grid; grid-template-columns: 145px 1fr; gap: 18px; padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
 .row:last-child { border-bottom: 0; }
 dt { color: var(--muted); font-weight: 700; }
-dd { margin: 0; overflow-wrap: anywhere; }
+dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 
 .actions { padding: 0 28px 28px; }
 button {
@@ -63,7 +63,21 @@ footer { margin-top: 22px; color: var(--muted); text-align: center; font-size: .
 footer a { color: inherit; }
 
 @media (max-width: 480px) {
-  body { padding: 14px; }
-  .card-header, .details, .actions { padding-left: 20px; padding-right: 20px; }
-  .row { grid-template-columns: 1fr; gap: 5px; padding: 14px 0; }
+  body {
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    overflow-x: hidden;
+  }
+  .brand { margin: 8px 0 20px; }
+  .brand strong { font-size: clamp(2.8rem, 14vw, 4rem); line-height: .9; }
+  .brand span { font-size: .78rem; }
+  .card { border-radius: 16px; }
+  .card-header, .details, .actions { padding-left: 16px; padding-right: 16px; }
+  .card-header { padding-top: 20px; padding-bottom: 16px; }
+  .bank { font-size: clamp(1.45rem, 7vw, 2rem); line-height: 1.15; }
+  .intro { margin-bottom: 12px; font-size: 1rem; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px 0; }
+  .row dt { grid-column: 1 / -1; }
+  .copy-field { width: auto; padding: 8px 10px; white-space: nowrap; }
+  .actions { padding-bottom: 20px; }
+  .qr { width: min(160px, 65%); margin-bottom: 16px; }
 }

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pan amasado de María Angélica | Datos para transferir</title>
   <link rel="stylesheet" href="../assets/styles.css">
   <style>
@@ -13,7 +13,7 @@
     .row { grid-template-columns: 145px 1fr auto; align-items: center; }
     .copy-field { width: auto; padding: 8px 12px; background: #f3c58b; color: #2b1c16; font-size: .9rem; }
     .qr { display: block; width: min(180px, 70%); margin: 0 auto 20px; padding: 10px; background: #fff; border-radius: 8px; }
-    @media (max-width: 480px) { .row { grid-template-columns: 1fr auto; } .row dt { grid-column: 1 / -1; } }
+    @media (max-width: 480px) { .row { grid-template-columns: minmax(0, 1fr) auto !important; } .row dt { grid-column: 1 / -1; } }
   </style>
 </head>
 <body>
